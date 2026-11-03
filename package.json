@@ -1,0 +1,39 @@
+{
+  "name": "ai-kanban",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": "^22.12.0 || >=24.0.0"
+  },
+  "scripts": {
+    "prepare:apps": "npm run db:generate && npm run build -w @kanban/contracts",
+    "dev": "npm run prepare:apps && concurrently -k \"npm run dev -w @kanban/contracts\" \"npm run dev -w @kanban/api\" \"npm run dev -w @kanban/web\"",
+    "build": "npm run prepare:apps && npm run build -w @kanban/api && npm run build -w @kanban/web",
+    "typecheck": "npm run prepare:apps && npm run typecheck --workspaces --if-present",
+    "lint": "eslint .",
+    "test": "npm run prepare:apps && npm run test --workspaces --if-present",
+    "test:integration": "npm run prepare:apps && npm run test:integration -w @kanban/api",
+    "test:e2e": "npm run build && node --env-file-if-exists=apps/api/.env node_modules/@playwright/test/cli.js test",
+    "check": "npm run lint && npm run typecheck && npm test && npm run build",
+    "db:generate": "npm run db:generate -w @kanban/api",
+    "db:migrate": "npm run db:migrate -w @kanban/api",
+    "db:seed": "npm run db:seed -w @kanban/api",
+    "format": "prettier --write apps packages tests *.json *.mjs *.ts README.md"
+  },
+  "devDependencies": {
+    "typescript": "6.0.3",
+    "typescript-eslint": "^8.72.1",
+    "eslint": "^10.3.0",
+    "@eslint/js": "^10.0.1",
+    "globals": "^17.6.0",
+    "concurrently": "^9.2.1",
+    "@playwright/test": "^1.58.0",
+    "@types/node": "^22.0.0",
+    "prettier": "^3.6.2"
+  }
+}

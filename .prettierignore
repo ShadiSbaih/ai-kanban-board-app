@@ -1,0 +1,8 @@
+node_modules
+**/dist
+**/generated
+package-lock.json
+**/*.sql
+**/*.prisma
+playwright-report
+test-results

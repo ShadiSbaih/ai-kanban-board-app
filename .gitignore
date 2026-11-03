@@ -1,4 +1,13 @@
 node_modules/
-.DS_Store
+dist/
+dist-test/
+coverage/
 .env
+.env.*
+!.env.example
+*.tsbuildinfo
+playwright-report/
+test-results/
+.DS_Store
 .vscode/
+apps/api/src/generated/
